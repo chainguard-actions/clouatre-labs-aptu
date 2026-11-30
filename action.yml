@@ -225,7 +225,8 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
-        ACTION_REF: ${{ 'v0.14.3' }}
+        # Upstream commit for v0.14.3 (this mirror's action_ref is not upstream's).
+        ACTION_REF: '3cff0e5f54944b7da1986ab784a5f87370050106'
       run: |
         set -euo pipefail
         # Invariant: for SHA-pinned consumers, the aptu binary must come from the
@@ -253,7 +254,8 @@ runs:
           exit 1
         fi
         echo "Resolved: $APTU_VERSION"
-        echo "version=$APTU_VERSION" >> "$GITHUB_OUTPUT"
+        safe=$(printf '%s' "$APTU_VERSION" | tr -d '\n\r')
+        echo "version=$safe" >> "$GITHUB_OUTPUT"
         echo "::endgroup::"
 
     - name: Cache aptu binary
@@ -541,5 +543,4 @@ runs:
       env:
         APTU_CONTEXT_FILE: ${{ runner.temp }}/aptu-review-context.jsonl
         TELEMETRY_ROLLUP_PATH: ${{ inputs.telemetry-rollup-path }}
-        ACTION_PATH: ${{ github.action_path }}
-      run: "\"$ACTION_PATH/scripts/telemetry-rollup.sh\" \"$APTU_CONTEXT_FILE\" \"$TELEMETRY_ROLLUP_PATH\" || true"
+      run: "\"$GITHUB_ACTION_PATH/scripts/telemetry-rollup.sh\" \"$APTU_CONTEXT_FILE\" \"$TELEMETRY_ROLLUP_PATH\" || true"

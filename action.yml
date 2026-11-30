@@ -225,7 +225,8 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
-        ACTION_REF: ${{ github.action_ref }}
+        # Mirror ref is not upstream's; use the upstream commit this version was built from.
+        ACTION_REF: '339f4f201016baf399654657e93257df3d8d3b3f'
       run: |
         set -euo pipefail
         # Invariant: for SHA-pinned consumers, the aptu binary must come from the

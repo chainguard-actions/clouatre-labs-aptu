@@ -1,0 +1,7 @@
+graph LR
+    CLI[CLI] --> CORE[aptu-core]
+    ACTION[Action] --> CORE
+    APP[App webhook] --> WF[Workflow] --> CORE
+    CORE --> GITHUB[GitHub API]
+    CORE --> AI[AI provider]
+    CORE --> KEY[Keychain]

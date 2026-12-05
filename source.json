@@ -1,6 +1,11 @@
 {
   "owner": "clouatre-labs",
   "repo": "aptu",
-  "version": "",
-  "url": "https://github.com/clouatre-labs/aptu"
+  "version": "v0.14.4",
+  "commit_sha": "505102cc4627f0bd35951043f71363fad7d0a701",
+  "url": "https://github.com/clouatre-labs/aptu",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }
